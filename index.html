@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Disease Prediction System</title>
+    <meta name="description" content="AI-driven predictions for Heart Disease, Stroke, Diabetes, and Kidney Disease based on patient parameters.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">VitalAI<span> Predictor</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#heart">Heart</a></li>
+            <li><a href="#stroke">Stroke</a></li>
+            <li><a href="#diabetes">Diabetes</a></li>
+            <li><a href="#kidney">Kidney</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="parallax-section hero-section">
+        <div class="content-box glass-card fade-in">
+            <h1>Multi Disease Prediction System</h1>
+            <p>Empowering early diagnosis for Heart Disease, Stroke, Diabetes, and Kidney Disease using advanced data modeling.</p>
+            <a href="#heart" class="btn primary-btn">Start Predicting</a>
+        </div>
+    </section>
+
+    <!-- Heart Disease Prediction Section -->
+    <section id="heart" class="parallax-section heart-section">
+        <div class="content-box glass-card fade-in">
+            <h2>Heart Disease Prediction</h2>
+            <p>Input patient parameters to assess cardiovascular health risks.</p>
+            
+            <form id="heart-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group"><label for="h_age">Age</label><input type="number" id="h_age" required></div>
+                    <div class="form-group"><label for="h_sex">Sex (1=M, 0=F)</label><input type="number" id="h_sex" min="0" max="1" required></div>
+                    <div class="form-group"><label for="h_cp">Chest Pain Type</label><input type="number" id="h_cp" required></div>
+                    <div class="form-group"><label for="h_trestbps">Resting BP (mm Hg)</label><input type="number" id="h_trestbps" required></div>
+                    <div class="form-group"><label for="h_chol">Cholesterol (mg/dl)</label><input type="number" id="h_chol" required></div>
+                    <div class="form-group"><label for="h_fbs">Fasting Blood Sugar > 120 (1/0)</label><input type="number" id="h_fbs" min="0" max="1" required></div>
+                    <div class="form-group"><label for="h_restecg">Resting ECG</label><input type="number" id="h_restecg" required></div>
+                    <div class="form-group"><label for="h_thalach">Max Heart Rate</label><input type="number" id="h_thalach" required></div>
+                    <div class="form-group"><label for="h_exang">Exercise Angina (1=Y, 0=N)</label><input type="number" id="h_exang" min="0" max="1" required></div>
+                    <div class="form-group"><label for="h_oldpeak">ST Depression</label><input type="number" step="0.1" id="h_oldpeak" required></div>
+                    <div class="form-group"><label for="h_slope">Slope of Peak ST</label><input type="number" id="h_slope" required></div>
+                    <div class="form-group"><label for="h_ca">Major Vessels (0-3)</label><input type="number" id="h_ca" required></div>
+                    <div class="form-group"><label for="h_thal">Thal (1-3)</label><input type="number" id="h_thal" required></div>
+                </div>
+                <button type="submit" class="submit-btn heartbeat-anim">Predict Heart Disease</button>
+                <div class="result result-hidden" id="heart-result"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Stroke Prediction Section -->
+    <section id="stroke" class="parallax-section stroke-section">
+        <div class="content-box glass-card fade-in">
+            <h2>Stroke Risk Predictor</h2>
+            <p>Analyze key factors to determine the likelihood of stroke.</p>
+
+            <form id="stroke-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group"><label for="s_gender">Gender</label>
+                        <select id="s_gender"><option value="Male">Male</option><option value="Female">Female</option></select>
+                    </div>
+                    <div class="form-group"><label for="s_age">Age</label><input type="number" id="s_age" required></div>
+                    <div class="form-group"><label for="s_hypertension">Hypertension (1=Y, 0=N)</label><input type="number" id="s_hypertension" min="0" max="1" required></div>
+                    <div class="form-group"><label for="s_heart_disease">Heart Disease (1=Y, 0=N)</label><input type="number" id="s_heart_disease" min="0" max="1" required></div>
+                    <div class="form-group"><label for="s_ever_married">Ever Married</label>
+                        <select id="s_ever_married"><option value="Yes">Yes</option><option value="No">No</option></select>
+                    </div>
+                    <div class="form-group"><label for="s_work_type">Work Type</label>
+                        <select id="s_work_type"><option value="Private">Private</option><option value="Self-employed">Self-employed</option><option value="Govt_job">Govt Job</option><option value="children">Children</option></select>
+                    </div>
+                    <div class="form-group"><label for="s_residence">Residence Type</label>
+                        <select id="s_residence"><option value="Urban">Urban</option><option value="Rural">Rural</option></select>
+                    </div>
+                    <div class="form-group"><label for="s_avg_glucose">Avg Glucose Level</label><input type="number" step="0.1" id="s_avg_glucose" required></div>
+                    <div class="form-group"><label for="s_bmi">BMI</label><input type="number" step="0.1" id="s_bmi" required></div>
+                    <div class="form-group"><label for="s_smoking">Smoking Status</label>
+                        <select id="s_smoking"><option value="never smoked">Never Smoked</option><option value="formerly smoked">Formerly Smoked</option><option value="smokes">Smokes</option><option value="Unknown">Unknown</option></select>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Predict Stroke</button>
+                <div class="result result-hidden" id="stroke-result"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Diabetes Prediction Section -->
+    <section id="diabetes" class="parallax-section diabetes-section">
+        <div class="content-box glass-card fade-in">
+            <h2>Diabetes Prediction</h2>
+            <p>Input health parameters to evaluate the onset of diabetes.</p>
+            
+            <form id="diabetes-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group"><label for="d_pregnancies">Pregnancies</label><input type="number" id="d_pregnancies" required></div>
+                    <div class="form-group"><label for="d_glucose">Glucose</label><input type="number" id="d_glucose" required></div>
+                    <div class="form-group"><label for="d_bp">Blood Pressure</label><input type="number" id="d_bp" required></div>
+                    <div class="form-group"><label for="d_skin">Skin Thickness</label><input type="number" id="d_skin" required></div>
+                    <div class="form-group"><label for="d_insulin">Insulin</label><input type="number" id="d_insulin" required></div>
+                    <div class="form-group"><label for="d_bmi">BMI</label><input type="number" step="0.1" id="d_bmi" required></div>
+                    <div class="form-group"><label for="d_pedigree">Diabetes Pedigree</label><input type="number" step="0.001" id="d_pedigree" required></div>
+                    <div class="form-group"><label for="d_age">Age</label><input type="number" id="d_age" required></div>
+                </div>
+                <button type="submit" class="submit-btn glow-anim">Predict Diabetes</button>
+                <div class="result result-hidden" id="diabetes-result"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Kidney Disease Section -->
+    <section id="kidney" class="parallax-section kidney-section">
+        <div class="content-box glass-card fade-in">
+            <h2>Chronic Kidney Disease (CKD) Predicton</h2>
+            <p>Use standard medical metrics to identify risk factors for CKD.</p>
+            
+            <form id="kidney-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group"><label for="k_age">Age</label><input type="number" id="k_age" required></div>
+                    <div class="form-group"><label for="k_bp">Blood Pressure</label><input type="number" id="k_bp" required></div>
+                    <div class="form-group"><label for="k_sg">Specific Gravity</label><input type="number" step="0.001" id="k_sg" required></div>
+                    <div class="form-group"><label for="k_al">Albumin</label><input type="number" id="k_al" required></div>
+                    <div class="form-group"><label for="k_su">Sugar</label><input type="number" id="k_su" required></div>
+                    <div class="form-group"><label for="k_bgr">Blood Glucose Random</label><input type="number" id="k_bgr" required></div>
+                    <div class="form-group"><label for="k_bu">Blood Urea</label><input type="number" id="k_bu" required></div>
+                    <div class="form-group"><label for="k_sc">Serum Creatinine</label><input type="number" step="0.1" id="k_sc" required></div>
+                    <div class="form-group"><label for="k_sod">Sodium</label><input type="number" step="0.1" id="k_sod" required></div>
+                    <div class="form-group"><label for="k_pot">Potassium</label><input type="number" step="0.1" id="k_pot" required></div>
+                    <div class="form-group"><label for="k_hemo">Hemoglobin</label><input type="number" step="0.1" id="k_hemo" required></div>
+                    <div class="form-group"><label for="k_pcv">Packed Cell Volume</label><input type="number" id="k_pcv" required></div>
+                    <div class="form-group"><label for="k_wbcc">WBC Count</label><input type="number" id="k_wbcc" required></div>
+                    <div class="form-group"><label for="k_rbcc">RBC Count</label><input type="number" step="0.1" id="k_rbcc" required></div>
+                    <div class="form-group"><label for="k_htn">Hypertension (Yes/No)</label>
+                        <select id="k_htn"><option value="Yes">Yes</option><option value="No">No</option></select>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn float-anim">Predict Kidney Disease</button>
+                <div class="result result-hidden" id="kidney-result"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 VitalAI Predictor. Powered by Data Modeling.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
